@@ -11,7 +11,6 @@ from PIL import Image
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"
 VERTEX_EXPRESS_MODELS = [
-    ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite (Vertex Express)"),
     ("gemini-2.5-flash-lite", "Gemini 2.5 Flash-Lite (Vertex Express)"),
     ("gemini-2.5-flash", "Gemini 2.5 Flash (Vertex Express)"),
     ("gemini-2.5-pro", "Gemini 2.5 Pro (Vertex Express)"),

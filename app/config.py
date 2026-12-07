@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     # Gemini Vision AI Settings
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_MODEL: str = "gemini-2.5-flash-lite"
 
     # Optional Pancake POS Settings (for DNA reconciliation if available)
     PANPOS_SHOP_ID: str = ""

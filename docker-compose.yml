@@ -12,7 +12,7 @@ services:
       - APP_ENV=production
       - PORT=8000
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash-lite}
       - PANPOS_SHOP_ID=${PANPOS_SHOP_ID:-}
       - PANPOS_API_KEY=${PANPOS_API_KEY:-}
     volumes:
