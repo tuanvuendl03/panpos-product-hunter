@@ -83,6 +83,7 @@ function initTabs() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTabs();
+  if (typeof setupNicheDiscoveryEvents === "function") setupNicheDiscoveryEvents();
   if (typeof checkGeminiStatus === "function") checkGeminiStatus();
   if (typeof loadProductHunter === "function") loadProductHunter();
   if (typeof load1688LaosHunter === "function") load1688LaosHunter("all");
@@ -100,7 +101,7 @@ let hunterCurrentPage = 1;
 const hunterPageSize = 20;
 
 function switchToIntelTab(tabId) {
-  navItems.forEach(n => {
+  document.querySelectorAll(".nav-item[data-tab]").forEach(n => {
     if (n.getAttribute("data-tab") === tabId) {
       n.click();
     }
