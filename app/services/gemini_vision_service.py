@@ -163,7 +163,7 @@ keyword_cn, keyword_th, keyword_lao. Khi không nhận diện được thì expa
         # Call Gemini API
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{get_stored_gemini_model()}:generateContent"
         payload = {
-            "contents": [{"parts": parts}],
+            "contents": [{"role": "user", "parts": parts}],
             "generationConfig": {
                 "temperature": 0.2,
                 "response_mime_type": "application/json"

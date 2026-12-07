@@ -9,7 +9,20 @@ import urllib.request
 from PIL import Image
 
 BASE = "https://generativelanguage.googleapis.com/v1beta"
+VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"
+VERTEX_EXPRESS_MODELS = [
+    ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite (Vertex Express)"),
+    ("gemini-2.5-flash-lite", "Gemini 2.5 Flash-Lite (Vertex Express)"),
+    ("gemini-2.5-flash", "Gemini 2.5 Flash (Vertex Express)"),
+    ("gemini-2.5-pro", "Gemini 2.5 Pro (Vertex Express)"),
+    ("gemini-2.0-flash", "Gemini 2.0 Flash (Vertex Express)"),
+    ("gemini-2.0-flash-lite", "Gemini 2.0 Flash-Lite (Vertex Express)"),
+]
 CHECKS = {}
+
+
+def is_vertex_express_key(key):
+    return str(key or "").strip().startswith("AQ.")
 
 
 class GeminiAPIError(ValueError):
@@ -26,11 +39,19 @@ def normalize_model(model):
 
 
 def request_json(path, key, payload=None):
+    key = str(key or "").strip()
     if not key:
         raise GeminiAPIError(401, "Chưa lưu Gemini API Key")
-    req = urllib.request.Request(BASE + path,
+    if is_vertex_express_key(key):
+        sep = "&" if "?" in path else "?"
+        url = f"{VERTEX_EXPRESS_BASE}{path}{sep}key={urllib.parse.quote(key)}"
+        headers = {"Content-Type": "application/json"}
+    else:
+        url = BASE + path
+        headers = {"Content-Type": "application/json", "x-goog-api-key": key}
+    req = urllib.request.Request(url,
         data=json.dumps(payload).encode() if payload is not None else None,
-        headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=60) as response:
             return json.load(response)
@@ -45,6 +66,12 @@ def request_json(path, key, payload=None):
 
 
 def list_models(key):
+    key = str(key or "").strip()
+    if is_vertex_express_key(key):
+        return [
+            {"id": model_id, "label": label, "status": CHECKS.get((key, model_id), {}).get("status", "unchecked")}
+            for model_id, label in VERTEX_EXPRESS_MODELS
+        ]
     result, token = [], None
     while True:
         query = {"pageSize": 1000}
@@ -68,7 +95,7 @@ def test_model(key, model):
     model = normalize_model(model)
     image = io.BytesIO()
     Image.new("RGB", (32, 32), "red").save(image, format="JPEG")
-    payload = {"contents": [{"parts": [
+    payload = {"contents": [{"role": "user", "parts": [
         {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(image.getvalue()).decode()}},
         {"text": 'Return only JSON: {"color":"red"} if the image is red.'}]}],
         "generationConfig": {"response_mime_type": "application/json"}}
