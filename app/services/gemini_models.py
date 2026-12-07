@@ -80,8 +80,9 @@ def request_json(path, key, payload=None):
                 return _do_request(vertex_url, payload)
             except urllib.error.HTTPError as vexc:
                 vdetail = _extract_error_detail(vexc)
+                combined = f"GeminiAPI({exc.code}): {detail} | Vertex({vexc.code}): {vdetail}"
                 exc = vexc
-                detail = vdetail or detail
+                detail = combined
             except (urllib.error.URLError, TimeoutError):
                 raise GeminiAPIError(504, "Không kết nối được Gemini hoặc hết thời gian chờ") from None
 
