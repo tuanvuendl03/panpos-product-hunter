@@ -9,20 +9,7 @@ import urllib.request
 from PIL import Image
 
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-VERTEX_EXPRESS_BASE = "https://aiplatform.googleapis.com/v1/publishers/google"
-FALLBACK_MODELS = [
-    ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite"),
-    ("gemini-3.5-flash", "Gemini 3.5 Flash"),
-    ("gemini-2.5-flash-lite", "Gemini 2.5 Flash-Lite"),
-    ("gemini-2.5-flash", "Gemini 2.5 Flash"),
-    ("gemini-2.5-pro", "Gemini 2.5 Pro"),
-    ("gemini-2.0-flash", "Gemini 2.0 Flash"),
-]
 CHECKS = {}
-
-
-def is_vertex_express_key(key):
-    return str(key or "").strip().startswith("AQ.")
 
 
 class GeminiAPIError(ValueError):
@@ -50,42 +37,23 @@ def _extract_error_detail(exc):
     return ""
 
 
-def _do_request(url, payload=None):
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode() if payload is not None else None,
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=60) as response:
-        return json.load(response)
-
-
 def request_json(path, key, payload=None):
     key = str(key or "").strip()
     if not key:
         raise GeminiAPIError(401, "Chưa lưu Gemini API Key")
 
     sep = "&" if "?" in path else "?"
-    encoded_key = urllib.parse.quote(key)
-    primary_url = f"{BASE}{path}{sep}key={encoded_key}"
-
+    url = f"{BASE}{path}{sep}key={urllib.parse.quote(key)}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode() if payload is not None else None,
+        headers={"Content-Type": "application/json"},
+    )
     try:
-        return _do_request(primary_url, payload)
+        with urllib.request.urlopen(req, timeout=60) as response:
+            return json.load(response)
     except urllib.error.HTTPError as exc:
         detail = _extract_error_detail(exc)
-        # If AQ.* key fails on generativelanguage.googleapis.com, try Vertex AI Express endpoint
-        if is_vertex_express_key(key) and exc.code in (400, 401, 403, 404) and path.startswith("/models/"):
-            vertex_url = f"{VERTEX_EXPRESS_BASE}{path}{sep}key={encoded_key}"
-            try:
-                return _do_request(vertex_url, payload)
-            except urllib.error.HTTPError as vexc:
-                vdetail = _extract_error_detail(vexc)
-                combined = f"GeminiAPI({exc.code}): {detail} | Vertex({vexc.code}): {vdetail}"
-                exc = vexc
-                detail = combined
-            except (urllib.error.URLError, TimeoutError):
-                raise GeminiAPIError(504, "Không kết nối được Gemini hoặc hết thời gian chờ") from None
-
         messages = {
             400: "Key hoặc yêu cầu không hợp lệ",
             401: "API Key không hợp lệ",
@@ -104,42 +72,25 @@ def request_json(path, key, payload=None):
 def list_models(key):
     key = str(key or "").strip()
     result, token = [], None
-    try:
-        while True:
-            query = {"pageSize": 1000}
-            if token:
-                query["pageToken"] = token
-            data = request_json("/models?" + urllib.parse.urlencode(query), key)
-            for model in data.get("models", []):
-                name = model.get("name", "").removeprefix("models/")
-                if not name.startswith("gemini-") or "generateContent" not in model.get("supportedGenerationMethods", []):
-                    continue
-                if any(word in name.lower() for word in ("tts", "embedding", "image", "audio", "live", "robotics")):
-                    continue
-                result.append({
-                    "id": name,
-                    "label": model.get("displayName") or name,
-                    "status": CHECKS.get((key, name), {}).get("status", "unchecked"),
-                })
-            token = data.get("nextPageToken")
-            if not token:
-                break
-    except GeminiAPIError:
-        if not is_vertex_express_key(key):
-            raise
-        result = [
-            {"id": model_id, "label": label, "status": CHECKS.get((key, model_id), {}).get("status", "unchecked")}
-            for model_id, label in FALLBACK_MODELS
-        ]
-
-    # Ensure gemini-3.5-flash-lite is always selectable in dropdown
-    existing_ids = {m["id"] for m in result}
-    if "gemini-3.5-flash-lite" not in existing_ids:
-        result.insert(0, {
-            "id": "gemini-3.5-flash-lite",
-            "label": "Gemini 3.5 Flash-Lite",
-            "status": CHECKS.get((key, "gemini-3.5-flash-lite"), {}).get("status", "unchecked"),
-        })
+    while True:
+        query = {"pageSize": 1000}
+        if token:
+            query["pageToken"] = token
+        data = request_json("/models?" + urllib.parse.urlencode(query), key)
+        for model in data.get("models", []):
+            name = model.get("name", "").removeprefix("models/")
+            if not name.startswith("gemini-") or "generateContent" not in model.get("supportedGenerationMethods", []):
+                continue
+            if any(word in name.lower() for word in ("tts", "embedding", "image", "audio", "live", "robotics")):
+                continue
+            result.append({
+                "id": name,
+                "label": model.get("displayName") or name,
+                "status": CHECKS.get((key, name), {}).get("status", "unchecked"),
+            })
+        token = data.get("nextPageToken")
+        if not token:
+            break
     return sorted(result, key=lambda row: row["id"], reverse=True)
 
 
