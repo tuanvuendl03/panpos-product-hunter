@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇱🇦 Laos Ads Intelligence & Product DNA — Web MVP</title>
+    <!-- Tailwind CSS CDN for high-fidelity SaaS styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#0b0f19',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-[#0b0f19] text-slate-100 font-['Times_New_Roman',Times,serif] min-h-screen flex antialiased">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#111827] border-r border-slate-800 flex flex-col justify-between shrink-0 select-none">
+        <div>
+            <!-- Logo Header -->
+            <div class="p-5 border-b border-slate-800 flex items-center space-x-3">
+                <span class="text-2xl">🇱🇦</span>
+                <div>
+                    <h1 class="font-bold text-base tracking-wide text-white flex items-center gap-1.5">
+                        LAOS ADS <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">DNA 3.0</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-400 font-medium">Internal Intelligence MVP</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-3 space-y-1 text-sm font-medium">
+                <a href="#dashboard" onclick="navigate('dashboard')" id="nav-dashboard" class="nav-item active flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="text-lg">📊</span> Dashboard
+                </a>
+                <a href="#products" onclick="navigate('products')" id="nav-products" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="flex items-center gap-3"><span class="text-lg">🔎</span> Product Hunter</span>
+                    <span id="badge-candidates-count" class="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-300 font-bold">0</span>
+                </a>
+                <a href="#dna" onclick="navigate('dna')" id="nav-dna" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="text-lg">🧬</span> Product DNA
+                </a>
+                <a href="#test-queue" onclick="navigate('test-queue')" id="nav-test-queue" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="flex items-center gap-3"><span class="text-lg">🧪</span> Test Queue</span>
+                    <span id="badge-queue-count" class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold">0</span>
+                </a>
+                <a href="#test-batches" onclick="navigate('test-batches')" id="nav-test-batches" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="text-lg">📋</span> Test Batches
+                </a>
+                <a href="#winners" onclick="navigate('winners')" id="nav-winners" class="nav-item flex items-center justify-between px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="flex items-center gap-3"><span class="text-lg">🏆</span> Winners</span>
+                    <span id="badge-winners-count" class="text-[10px] bg-amber-500/20 text-amber-400 px-1.5 py-0.5 rounded font-bold">0</span>
+                </a>
+                <a href="#pancake" onclick="navigate('pancake')" id="nav-pancake" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="text-lg">📦</span> Pancake POS
+                </a>
+                <a href="#analytics" onclick="navigate('analytics')" id="nav-analytics" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                    <span class="text-lg">📈</span> Analytics (A/B/C)
+                </a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer Status -->
+        <div class="p-4 border-t border-slate-800 text-xs text-slate-400 space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-slate-400">Verdict</span>
+                <span class="px-2 py-0.5 bg-amber-500/10 text-amber-400 rounded font-bold text-[10px] border border-amber-500/20">VERDICT B</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-slate-400">Pancake POS</span>
+                <span id="sidebar-pancake-status" class="flex items-center gap-1 text-emerald-400 text-[11px] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Connected
+                </span>
+            </div>
+            <div class="text-[10px] text-slate-400 pt-1 border-t border-slate-800/60">
+                Laos Ads Intelligence &copy; 2026
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        
+        <!-- TOPBAR -->
+        <header class="h-16 bg-[#111827]/80 backdrop-blur border-b border-slate-800 px-6 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+                <h2 id="page-title" class="font-bold text-lg text-white">Dashboard</h2>
+                <span class="text-xs text-slate-400 border-l border-slate-700 pl-3">Target A: Warehouse (<span id="topbar-orders-count">26,494</span> Đơn) &bull; Target B: DNA Engine</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-300">
+                    <span class="text-slate-400">Database:</span>
+                    <span id="topbar-skus-count" class="text-emerald-400 font-semibold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span> 38,375 SKUs
+                    </span>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-300">
+                    <span class="text-slate-400">Target C:</span>
+                    <span class="text-amber-400 font-medium">Meta Ads Testing</span>
+                </div>
+                <button onclick="refreshData()" class="px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition flex items-center gap-1.5 shadow-sm shadow-emerald-900/20">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Làm mới
+                </button>
+            </div>
+        </header>
+
+        <!-- ROUTED VIEW CONTAINER -->
+        <main class="flex-1 overflow-y-auto p-6 space-y-6" id="view-container">
+            <!-- Dynamic Content Injected by app.js -->
+        </main>
+    </div>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-[#111827] border border-slate-700 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+            <!-- Injected Modal Content -->
+        </div>
+    </div>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-lg shadow-xl text-sm hidden transition-all duration-300 flex items-center gap-2">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">Action completed</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

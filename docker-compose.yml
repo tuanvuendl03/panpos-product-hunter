@@ -1,0 +1,19 @@
+services:
+  product-hunter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: panpos_product_hunter
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=PanPos Product Hunter
+      - APP_ENV=production
+      - PORT=8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - PANPOS_SHOP_ID=${PANPOS_SHOP_ID:-}
+      - PANPOS_API_KEY=${PANPOS_API_KEY:-}
+    volumes:
+      - ./data:/app/data
