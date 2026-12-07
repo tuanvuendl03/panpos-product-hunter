@@ -99,44 +99,10 @@
                 </div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <button type="button" id="btn-toggle-gemini-config" onclick="toggleGeminiConfigModal()" class="btn"
-                  style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); font-size: 11px; padding: 4px 10px; font-weight: 700; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
-                  <span>✨ Gemini Vision</span>
-                  <span id="gemini-status-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; display: inline-block;"></span>
-                </button>
                 <span class="badge"
                   style="background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); font-size: 10px; font-weight: 700;">AI VISUAL V4.0</span>
               </div>
             </div>
-          </div>
-
-          <!-- Inline Gemini Config Bar (Collapsible) -->
-          <div id="gemini-config-panel" style="display: none; background: rgba(24, 15, 38, 0.95); border-bottom: 1px solid rgba(168, 85, 247, 0.4); padding: 12px 18px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-              <div style="font-size: 12px; font-weight: 700; color: #e9d5ff; display: flex; align-items: center; gap: 6px;">
-                <span>✨</span> CẤU HÌNH GOOGLE GEMINI MULTIMODAL VISION API
-              </div>
-              <span id="gemini-active-indicator" style="font-size: 11px; color: #94a3b8; font-weight: 600;">Chưa cài đặt (đang dùng OpenCLIP cục bộ)</span>
-            </div>
-            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-              <input type="password" id="input-gemini-key" placeholder="Dán Google Gemini API Key của bạn (bắt đầu bằng AIzaSy...)" 
-                style="flex: 1; min-width: 260px; background: #0b0714; border: 1px solid rgba(168, 85, 247, 0.4); color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-family: monospace;">
-              <button type="button" onclick="saveGeminiApiKey()" class="btn" style="background: linear-gradient(135deg, #9333ea, #7e22ce); color: #fff; font-size: 11.5px; padding: 8px 14px; font-weight: 700; border-radius: 6px; border: none; cursor: pointer;">
-                💾 Lưu API Key
-              </button>
-              <button type="button" onclick="clearGeminiApiKey()" class="btn" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); font-size: 11.5px; padding: 8px 10px; border-radius: 6px; cursor: pointer;">
-                Xóa Key
-              </button>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
-              <label for="gemini-model-select" style="color:#e9d5ff;font-size:12px;">Model nhận diện ảnh</label>
-              <select id="gemini-model-select" style="flex:1;min-width:220px;background:#0b0714;color:white;padding:9px;border:1px solid #9333ea;border-radius:6px;"><option value="">Bấm tải danh sách model</option></select>
-              <button type="button" id="gemini-model-refresh" class="btn btn-secondary">Tải danh sách</button>
-              <button type="button" id="gemini-model-test" class="btn btn-secondary">Kiểm tra kết nối</button>
-              <button type="button" id="gemini-model-use" class="btn btn-primary">Dùng model này</button>
-            </div>
-            <p id="gemini-model-result" style="color:#cbd5e1;font-size:12px;margin:8px 0;" role="status">Danh sách từ Google chưa đảm bảo model đang sẵn sàng. Kiểm tra trước khi dùng; lần kiểm tra có thể tính vào hạn mức API.</p>
-            <div style="font-size:11px;color:#c084fc;line-height:1.4;">Gemini hỗ trợ nhận diện ảnh và gợi ý ngách; kết quả cần kiểm chứng. Model có thể tạm quá tải hoặc bị giới hạn theo tài khoản. <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#c084fc;">Google AI Studio</a></div>
           </div>
 
           <div class="card-body" style="padding: 18px;">
@@ -562,7 +528,7 @@
   </div>
 
 
-  <script src="app.js?v=4.0.0"></script>
+  <script src="app.js?v=4.0.1"></script>
 </body>
 
 </html>

@@ -82,9 +82,9 @@ function initTabs() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  localStorage.removeItem("panpos_gemini_api_key");
   initTabs();
   if (typeof setupNicheDiscoveryEvents === "function") setupNicheDiscoveryEvents();
-  if (typeof checkGeminiStatus === "function") checkGeminiStatus();
   if (typeof loadProductHunter === "function") loadProductHunter();
   if (typeof load1688LaosHunter === "function") load1688LaosHunter("all");
 
@@ -341,8 +341,6 @@ async function runAiNicheDiscovery() {
     return;
   }
 
-  const geminiKey = localStorage.getItem("panpos_gemini_api_key") || "";
-
   if (btn) {
     btn.disabled = true;
     btn.innerHTML = `
@@ -358,13 +356,13 @@ async function runAiNicheDiscovery() {
     banner.style.display = "block";
     banner.innerHTML = `
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <div style="font-size: 22px;">${geminiKey ? '✨' : '🤖'}</div>
+        <div style="font-size: 22px;">✨</div>
         <div style="flex: 1;">
           <div style="font-weight: 800; color: #60a5fa; font-size: 13.5px; margin-bottom: 3px;">
             AI Visual Niche Discovery đang hoạt động:
           </div>
           <div style="font-size: 11.5px; color: #cbd5e1; display: flex; gap: 10px; flex-wrap: wrap;">
-            <span>1️⃣ Nhận diện ý tưởng ${hasImage ? (geminiKey ? 'từ hình ảnh (Google Gemini Vision ✨)' : 'từ hình ảnh (OpenCLIP Vision)') : 'từ khóa'}</span>
+            <span>1️⃣ Nhận diện ý tưởng ${hasImage ? 'từ hình ảnh (Google Gemini Vision ✨)' : 'từ khóa'}</span>
             <span>➜ 2️⃣ Tự động mở rộng ngách</span>
             <span>➜ 3️⃣ Tạo từ khóa tìm nguồn 1688 & TikTok Thái</span>
             <span>➜ 4️⃣ Chấm điểm 11 chiều Product DNA</span>
@@ -385,9 +383,6 @@ async function runAiNicheDiscovery() {
     }
     if (query) {
       formData.append("keyword", query);
-    }
-    if (geminiKey) {
-      formData.append("gemini_key", geminiKey);
     }
 
     const res = await hunterFetch(`/api/hunter/ai-niche-discovery`, {
